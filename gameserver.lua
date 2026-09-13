@@ -9,15 +9,38 @@ local placeId, port, sleeptime, timeout, domain, universeId, protocol, jobId, is
 {requestId}, {port}, 10, 10, "{domain}", {universeId}, "https://", "{jobId}", {teamcreate}, false
 
 -------== CONSTANTS ==-------
-local url = protocol .. domain
+local url = protocol .. domain -- move this into arbiter possibly
 local startingTimer = 15
 local renewSeconds = 25
 local delayBetweenSavesSeconds = 5 * 60 -- 5 minutes (cloud server save interval)
+-------================-------
 
-local Players = game:GetService("Players")
-local ApiService = game:GetService("HttpRbxApiService")
+-------== CHAT STUFF ==-------
+local ec_commands = {
+	"ec",
+	"minecraft",
+	"suicide",
+	"cancer",
+	"bleach",
+	"kms",
+	"death",
+	"robloxsuckingpenis",
+	"polytoriacrashed",
+	"wm",
+	"underscores",
+	"headlock"
+}
+local anorrl_sounds = {
+	arbys_chibken = 256,
+	retro = 256,
+	eliv = 255,
+	ec = {63,66,68,252,253,254,451,452},
+}
+
 
 ----------------------== START SETUP OF SERVICES AND SHIT ==----------------------
+local Players       = game:GetService("Players")
+local ApiService    = game:GetService("HttpRbxApiService")
 local ScriptContext = game:GetService("ScriptContext")
 local BadgeService  = game:GetService("BadgeService")
 local FriendService = game:GetService("FriendService")
@@ -40,15 +63,15 @@ BadgeService:SetAwardBadgeUrl(url .. "/Game/Badge/AwardBadge.ashx?UserID=%d&Badg
 BadgeService:SetHasBadgeUrl(url .. "/Game/Badge/HasBadge.ashx?UserID=%d&BadgeID=%d")
 BadgeService:SetIsBadgeDisabledUrl(url .. "/Game/Badge/IsBadgeDisabled.ashx?BadgeID=%d&PlaceID=%d")
 ----== FRIENDSERVICE ==----
-FriendService:SetMakeFriendUrl(url .. "/Game/CreateFriend?firstUserId=%d&secondUserId=%d")
-FriendService:SetBreakFriendUrl(url .. "/Game/BreakFriend?firstUserId=%d&secondUserId=%d")
-FriendService:SetGetFriendsUrl(url .. "/Game/AreFriends?userId=%d")
+FriendService:SetMakeFriendUrl(url .. "/Game/CreateFriend?firstUserId=%d&secondUserId=%d") -- to my knowledge this isn't used
+FriendService:SetBreakFriendUrl(url .. "/Game/BreakFriend?firstUserId=%d&secondUserId=%d") -- neither is this one.
+FriendService:SetGetFriendsUrl(url .. "/Game/AreFriends?userId=%d") -- unfortunately this one is, i wonder why? FFlag?
 ----== INSERTSERVICE ==----
 InsertService:SetAssetUrl(url .. "/asset/?id=%d")
 InsertService:SetAssetVersionUrl(url .. "/asset/?assetversionid=%d")
+InsertService:SetCollectionUrl(url .. "/Game/Tools/InsertAsset.ashx?sid=%d")
 InsertService:SetBaseSetsUrl(url .. "/Game/Tools/InsertAsset.ashx?nsets=10&type=base")
 InsertService:SetUserSetsUrl(url .. "/Game/Tools/InsertAsset.ashx?nsets=20&type=user&userid=%d")
-InsertService:SetCollectionUrl(url .. "/Game/Tools/InsertAsset.ashx?sid=%d")
 
 ----------------------== LUA SETTINGS STUFF ==---------------------- 
 settings().Network.UseInstancePacketCache = true
@@ -58,6 +81,7 @@ settings().Network.PhysicsSend = Enum.PhysicsSendMethod.TopNErrors
 settings().Network.ExperimentalPhysicsEnabled = true
 settings().Network.WaitingForCharacterLogRate = 100
 settings().Diagnostics.LuaRamLimit = 0
+----------------------========================----------------------
 
 ----------------------== END OF THAT STUFF! ==----------------------
 
@@ -65,40 +89,11 @@ local shuttingDown = false
 local countdownActive = true
 local countdownTimer = startingTimer
 
-local ecCommands = {
-	"ec",
-	"cock",
-	"raymonf",
-	"gage",
-	"minecraft",
-	"suicide",
-	"energycell",
-	"cancer",
-	"bleach",
-	"sex",
-	"kms",
-	"death",
-	"robloxsuckingpenis",
-	"korone",
-	"austiblox",
-	"pekora",
-	"liam",
-	"amir",
-	"brickplanet",
-	"polytoriacrashed",
-	"wm",
-	"underscores",
-	"headlock"
-}
-local arbysChibkenSound = 256
-local retroSound = 453
-local elivSound = 255
-local ecSounds = {63,66,68,252,253,254,451,452}
-
 ------------== UTILITY FUNCTIONS ==------------
 local function logInfo(...) if testing then print(...) end end
 local function logWarn(...) if testing then warn(...)  end end
 local function logErr(...)  if testing then err(...)   end end
+local function doPost(url) return ApiService::PostAsync(url, "", true) end
 
 local function doSavePlace()
 	if not isCloudEdit then return end
@@ -109,14 +104,14 @@ end
 
 local function renewThread()
 	if shuttingDown then return end
-	ApiService::PostAsync("/server/"..jobId.."/renew", "", true)
+	doPost("/server/"..jobId.."/renew")
 	delay(renewSeconds, renewThread)
 end
 
 local function shutdown()
 	warn("Server is being shutdown!")
 	doSavePlace()
-	ApiService::PostAsync("/server/"..jobId.."/close", "", true)
+	doPost("/server/"..jobId.."/close")
 end
 
 -- PlayOnRemove?
@@ -154,11 +149,11 @@ local function onChatted(msg, speaker)
 			local command = msg:sub(2)
 			if command == "eliv" then
 				humanoid.Health = 0
-				playStupidSound(elivSound, head)
+				playStupidSound(anorrl_sounds.eliv, head)
 			else
 				for i = 1, #ecCommands do
-					if command == ecCommands[i] then
-						playStupidSound(ecSounds[math.random(1, #ecSounds), head)
+					if command == ec_commands[i] then
+						playStupidSound(anorrl_sounds.ec[math.random(1, #ecSounds), head)
 						break -- there's no need to keep going if we already found it
 					end
 				end
@@ -166,11 +161,11 @@ local function onChatted(msg, speaker)
 		else
 			if msg == "!!!reset" then
 				humanoid.Health = 0
-			elseif msg == "retro" or msg == "retr0" then
+			elseif msg == "retro" or msg == "retr0" then -- includes?
 				humanoid.Health = 0
 				playStupidSound(retroSound, head)
 			elseif msg == "arbys chibken" and Players.ArbysChibkenEnabled and torso then
-				playStupidSound(arbysChibkenSound, head, 0.5)
+				playStupidSound(anorrl_sounds.arbys_chibken, head, 0.5)
 				
 				wait(2)
 				humanoid.Health = 0
@@ -207,11 +202,12 @@ if isCloudEdit then
 	game.OnClose = function()
 		doPeriodicSaves = false
 		doSavePlace()
+		doPost("/server/"..jobId.."/close")
 	end
 else
 	game.OnClose = function()
 		logWarn("Server is shutting down!")
-		ApiService::PostAsync("/server/"..jobId.."/close", "", true)
+		doPost("/server/"..jobId.."/close")
 	end
 end
 
@@ -225,7 +221,7 @@ Players.PlayerAdded:Connect(function(player)
 	
 	logInfo("Validating " .. player.Name)
 
-	local playerResult = ApiService::PostAsync("/server/"..jobId.."/validate/"..player.userId.."?teleported="..didTeleportIn, "", true) -- process json
+	local playerResult = doPost("/server/"..jobId.."/validate/"..player.userId.."?teleported="..didTeleportIn) -- process json
 	if playerResult ~= "OK" then
 		logWarn("Kicking " .. player.Name .. ":" .. player.userId .. " because invalid")
 		return player:Kick("This game has shut down")
@@ -242,9 +238,10 @@ end)
 Players.PlayerRemoving:Connect(function(player)
 	local isTeleportingOut = "false"
 	if player.Teleported then isTeleportingOut = "true" end
-	
+
+	-- i hate lua formatting.
 	logInfo("Player " .. player.Name ..":" .. player.userId .. " leaving.")
-	ApiService::PostAsync("/server/"..jobId.."/remove/"..player.userId.."?teleport="..didTeleportIn, "", true) 
+	doPost("/server/"..jobId.."/remove/"..player.userId.."?teleport="..didTeleportIn) 
 	
 	-- begin timer if the server is empty
 	countdownActive = #Players:GetPlayers() == 0
@@ -317,7 +314,11 @@ if not isCloudEdit then
 	end
 end
 
-if isCloudEdit then game:GetService("RunService"):Stop() else game:GetService("RunService"):Run() end
+if isCloudEdit then
+	game:GetService("RunService"):Stop()
+else
+	game:GetService("RunService"):Run()
+end
 
 ---== Heartbeat ==---
 -- Runs every second, used for server inactivity (if no players then countdown and die!!!)
