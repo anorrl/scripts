@@ -25,7 +25,7 @@
 #### SetPlaceID(int placeID, bool anorrlPlace)
 Setting anorrlPlace to true in SetPlaceID assigns any loaded corescript to be the identity of GameScriptInANORRLPlace.
 
-which allows ANORRLPlace reflection properties/functions to be used... (might fix the modules issue if anorrlplace is true?)
+which allows ANORRLPlace reflection properties/functions to be used...
 
 #### RunService
 - There's a line in which RunService:Stop() is deliberately called when CloudEdit is enabled...
