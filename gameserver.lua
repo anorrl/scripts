@@ -159,7 +159,7 @@ local function onChatted(msg, speaker)
 				humanoid.Health = 0
 			elseif msg == "retro" or msg == "retr0" then -- includes?
 				humanoid.Health = 0
-				playStupidSound(retroSound, head)
+				playStupidSound(anorrl_sounds.retro, head)
 			elseif msg == "arbys chibken" and Players.ArbysChibkenEnabled and torso then
 				playStupidSound(anorrl_sounds.arbys_chibken, head, 0.5)
 				
