@@ -4,12 +4,11 @@
 	@author KURO (2026)
 ]]
 
--- move these values into arbiter??
-local placeId, port, sleeptime, timeout, domain, universeId, protocol, jobId, isCloudEdit, testing =
-{requestId}, {port}, 10, 10, "{domain}", {universeId}, "https://", "{jobId}", {teamcreate}, false
+local port, placeId, jobId, universeId, url, isCloudEdit, maxPlayers, testing = ...
+local sleeptime, timeout = 10, 10
+
 
 -------== CONSTANTS ==-------
-local url = protocol .. domain -- move this into arbiter possibly
 local startingTimer = 15
 local renewSeconds = 25
 local delayBetweenSavesSeconds = 5 * 60 -- 5 minutes (cloud server save interval)
@@ -18,16 +17,12 @@ local delayBetweenSavesSeconds = 5 * 60 -- 5 minutes (cloud server save interval
 -------== CHAT STUFF ==-------
 local ec_commands = {
 	"ec",
-	"minecraft",
 	"suicide",
 	"cancer",
 	"bleach",
 	"kms",
 	"death",
-	"robloxsuckingpenis",
-	"polytoriacrashed",
 	"wm",
-	"underscores",
 	"headlock"
 }
 local anorrl_sounds = {
@@ -53,6 +48,7 @@ game:GetService("ScriptInformationProvider"):SetAssetUrl(url .. "/asset/")
 ScriptContext.ScriptsDisabled = true
 
 ----== PLAYERS ==----
+Players.MaxPlayersInternal = maxPlayers
 Players:SetChatFilterUrl(url .. "/Game/ChatFilter.ashx")
 pcall(function() Players:SetAbuseReportUrl(url .. "/AbuseReport/InGameChatHandler.ashx") end) -- requires pcall because it resets the abuse configurer completely
 

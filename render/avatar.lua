@@ -1,27 +1,19 @@
-local isHeadshot = {isHeadshot}
-local isClothing = {isClothing}
-local userId = {requestId}
-local is3D = {is3D}
+-- Avatar 1.0.1
 
-game:GetService("ContentProvider"):SetBaseUrl("http://{domain}/")
+local ext, url, headshot, x, y = ...
+
+headshot = headshot == true or headshot == "True"
+
+game:GetService("ContentProvider"):SetBaseUrl(url)
 game:GetService("ScriptContext").ScriptsDisabled = true
 game:GetService("Lighting").Outlines = false
 
-game:SetPlaceId(19) -- grace fuck you fix the gears
-
 local player = game:GetService("Players"):CreateLocalPlayer(0)
-
-local getterURL = "userId"
-if isClothing then
-	getterURL = "assetId"
-end
-
-player.CharacterAppearance = "http://{domain}/Asset/CharacterFetch.ashx?" .. getterURL .. "={requestId}"
-
+player.CharacterAppearance = url
 player:LoadCharacter(false)
 
-if not isHeadshot then
-	if player.Character and not isClothing then
+if not headshot then
+	if player.Character and #player.Backpack:children() ~= 0 then
 		local backpack = player.Backpack:GetChildren()
 		local chosen = nil
 
@@ -57,10 +49,6 @@ else
 	workspace.CurrentCamera = Camera
 end
 
-local renderType = "PNG"
+game:GetService('ThumbnailGenerator').GraphicsMode = 4
 
-if is3D then
-	renderType = "OBJ"
-end
-
-return (game:GetService("ThumbnailGenerator"):Click(renderType, 420, 420, true, true))
+return (game:GetService("ThumbnailGenerator"):Click(ext, x, y, true))
