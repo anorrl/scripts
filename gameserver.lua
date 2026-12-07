@@ -1,3 +1,4 @@
+
 ----------------------== GAMESERVER SCRIPT ==----------------------
 --[[
 	@creator ANORRL
@@ -28,8 +29,8 @@ local ec_commands = {
 local anorrl_sounds = {
 	arbys_chibken = 256,
 	retro = 256,
-	eliv = 255,
-	ec = {63,66,68,252,253,254,451,452},
+	eliv = 96,
+	ec = {90,91,92,93,94,95}
 }
 
 
@@ -89,7 +90,7 @@ local countdownTimer = startingTimer
 local function logInfo(...) if testing then print(...) end end
 local function logWarn(...) if testing then warn(...)  end end
 local function logErr(...)  if testing then err(...)   end end
-local function doPost(url) return ApiService::PostAsync(url, "", true) end
+local function doPost(url) return ApiService:PostAsync(url, "", true) end
 
 local function doSavePlace()
 	if not isCloudEdit then return end
@@ -149,7 +150,7 @@ local function onChatted(msg, speaker)
 			else
 				for i = 1, #ecCommands do
 					if command == ec_commands[i] then
-						playStupidSound(anorrl_sounds.ec[math.random(1, #ecSounds), head)
+						playStupidSound(anorrl_sounds.ec[math.random(1, #ecSounds)], head)
 						break -- there's no need to keep going if we already found it
 					end
 				end
@@ -237,7 +238,7 @@ Players.PlayerRemoving:Connect(function(player)
 
 	-- i hate lua formatting.
 	logInfo("Player " .. player.Name ..":" .. player.userId .. " leaving.")
-	doPost("/server/"..jobId.."/remove/"..player.userId.."?teleport="..didTeleportIn) 
+	doPost("/server/"..jobId.."/remove/"..player.userId.."?teleport="..isTeleportingOut) 
 	
 	-- begin timer if the server is empty
 	countdownActive = #Players:GetPlayers() == 0

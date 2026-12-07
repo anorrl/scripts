@@ -13,7 +13,7 @@ end
 
 game:GetService("ContentProvider"):SetBaseUrl(url)
 
-t = game:GetService('ThumbnailGenerator')
+local t = game:GetService('ThumbnailGenerator')
 game:GetService('ScriptContext').ScriptsDisabled = true
 for _,i in ipairs(game:GetObjects(url)) do
 	if i.className=='Sky' then
@@ -27,10 +27,9 @@ for _,i in ipairs(game:GetObjects(url)) do
 	elseif i.className=='Script' then
 		return t:ClickTexture(scriptIcon, ext, h, v)
 	elseif i.className=='SpecialMesh' then
-		part = Instance:new('Part')
+		part = Instance.new('Part')
 		part.Parent = workspace
 		i.Parent = part
-		return t:Click(ext, h, v, true)
 	else
 		i.Parent = workspace
 	end
