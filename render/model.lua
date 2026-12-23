@@ -1,11 +1,11 @@
 local comment = 'Model thumbnail'
 
-local url, ext, h, v, scriptIcon, toolIcon = ...
+local url, asseturl, ext, h, v, scriptIcon, toolIcon = ...
 
 function tryorelse(tryfunc, failfunc)
    local r
    if(pcall(function () r = tryfunc() end)) then
-       return
+       return r
    else
        return failfunc()
    end
@@ -15,7 +15,7 @@ game:GetService("ContentProvider"):SetBaseUrl(url)
 
 local t = game:GetService('ThumbnailGenerator')
 game:GetService('ScriptContext').ScriptsDisabled = true
-for _,i in ipairs(game:GetObjects(url)) do
+for _,i in ipairs(game:GetObjects(asseturl)) do
 	if i.className=='Sky' then
        return tryorelse(
            function() return t:ClickTexture(i.SkyboxFt, ext, h, v) end,

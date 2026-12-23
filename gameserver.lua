@@ -6,6 +6,7 @@
 ]]
 
 local port, placeId, jobId, universeId, url, isCloudEdit, maxPlayers, testing = ...
+isCloudEdit = isCloudEdit == true or isCloudEdit == "True"
 local sleeptime, timeout = 10, 10
 
 
@@ -49,7 +50,8 @@ game:GetService("ScriptInformationProvider"):SetAssetUrl(url .. "/asset/")
 ScriptContext.ScriptsDisabled = true
 
 ----== PLAYERS ==----
-Players.MaxPlayersInternal = maxPlayers
+--Players.MaxPlayersInternal = maxPlayers
+--Players:SetSysStatsUrl(url.."/SysStats")
 Players:SetChatFilterUrl(url .. "/Game/ChatFilter.ashx")
 pcall(function() Players:SetAbuseReportUrl(url .. "/AbuseReport/InGameChatHandler.ashx") end) -- requires pcall because it resets the abuse configurer completely
 
