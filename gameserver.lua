@@ -44,7 +44,7 @@ local FriendService = game:GetService("FriendService")
 local InsertService = game:GetService("InsertService")
 
 ----== MISC. ==----
-game:GetService("ContentProvider"):SetBaseUrl(url .. "/")
+game:GetService("ContentProvider"):SetBaseUrl(url)
 game:GetService("ChangeHistoryService"):SetEnabled(false)
 game:GetService("ScriptInformationProvider"):SetAssetUrl(url .. "/asset/")
 ScriptContext.ScriptsDisabled = true

@@ -1,6 +1,6 @@
 -- Avatar 1.0.1
 
-local ext, url, headshot, x, y = ...
+local ext, url, characterurl, headshot, x, y = ...
 
 headshot = headshot == true or headshot == "True"
 
@@ -9,7 +9,7 @@ game:GetService("ScriptContext").ScriptsDisabled = true
 game:GetService("Lighting").Outlines = false
 
 local player = game:GetService("Players"):CreateLocalPlayer(0)
-player.CharacterAppearance = url
+player.CharacterAppearance = characterurl
 player:LoadCharacter(false)
 
 if not headshot then
