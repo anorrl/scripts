@@ -16,17 +16,17 @@ game:GetService("ContentProvider"):SetBaseUrl(url)
 local t = game:GetService('ThumbnailGenerator')
 game:GetService('ScriptContext').ScriptsDisabled = true
 for _,i in ipairs(game:GetObjects(asseturl)) do
-	if i.className=='Sky' then
+	if i:IsA('Sky') then
        return tryorelse(
            function() return t:ClickTexture(i.SkyboxFt, ext, h, v) end,
            function() return t:Click(ext, h, v, true) end)
-	elseif (i.className=='Tool' or i.className=='HopperBin') and i.TextureId~='' then
+	elseif (i:IsA('Tool') or i:IsA('HopperBin')) and i.TextureId~='' then
        return tryorelse(
            function() return t:ClickTexture(i.TextureId, ext, h, v) end,
            function() return t:ClickTexture(toolIcon, ext, h, v) end)
-	elseif i.className=='Script' then
+	elseif i:IsA('Script') then
 		return t:ClickTexture(scriptIcon, ext, h, v)
-	elseif i.className=='SpecialMesh' then
+	elseif i:IsA('SpecialMesh') then
 		part = Instance.new('Part')
 		part.Parent = workspace
 		i.Parent = part
